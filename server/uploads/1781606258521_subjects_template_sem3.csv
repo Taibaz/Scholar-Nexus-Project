@@ -1,0 +1,4 @@
+subject_name,subject_code,semester,credits,type,academic_year,faculty_email
+Database Management,BCA301,3,4,Theory,2025-26,priya@sbu.edu
+Operating System,BCA302,3,2,Theory,2025-26,geetha@sbu.edu
+PHP,BCA303,3,5,Lab,2025-26,raj@sbu.edu

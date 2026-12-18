@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --blue:    #4F8EF7;
+  --violet:  #A855F7;
+  --emerald: #10B981;
+  --amber:   #F59E0B;
+  --rose:    #F43F5E;
+  --cyan:    #06B6D4;
+
+  --grad-main:  linear-gradient(135deg, #4F8EF7, #A855F7);
+  --grad-green: linear-gradient(135deg, #10B981, #06B6D4);
+  --grad-warm:  linear-gradient(135deg, #F59E0B, #F43F5E);
+
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --spring:     all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg:         #080C14;
+  --bg2:        #0E1521;
+  --bg3:        #141D2E;
+  --surface:    #1A2338;
+  --surface2:   #1F2A40;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.12);
+  --text:       #F0F4FF;
+  --text2:      #94A3C8;
+  --text3:      #4A5580;
+  --input-bg:   rgba(255,255,255,0.05);
+  --topbar-bg:  rgba(14,21,33,0.95);
+  --sidebar-bg: #0E1521;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg:         #F0F4FF;
+  --bg2:        #E8EEF8;
+  --bg3:        #DCE6F5;
+  --surface:    #FFFFFF;
+  --surface2:   #F8FAFF;
+  --border:     rgba(0,0,0,0.07);
+  --border2:    rgba(0,0,0,0.12);
+  --text:       #0F172A;
+  --text2:      #475569;
+  --text3:      #94A3B8;
+  --input-bg:   rgba(0,0,0,0.04);
+  --topbar-bg:  rgba(240,244,255,0.95);
+  --sidebar-bg: #0F172A;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Outfit', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+}
+
+.btn-primary {
+  background: var(--grad-main);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(79,142,247,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text2);
+  border: 1.5px solid var(--border2);
+}
+
+.btn-outline:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: var(--spring);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+/* INPUTS */
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  background: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  transition: var(--transition);
+}
+
+.input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(79,142,247,0.1);
+}
+
+.input::placeholder { color: var(--text3); }
+
+/* CHIPS / BADGES */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip-blue   { background: rgba(79,142,247,0.1);  color: var(--blue);    border: 1px solid rgba(79,142,247,0.2); }
+.chip-violet { background: rgba(168,85,247,0.1);  color: var(--violet);  border: 1px solid rgba(168,85,247,0.2); }
+.chip-green  { background: rgba(16,185,129,0.1);  color: var(--emerald); border: 1px solid rgba(16,185,129,0.2); }
+.chip-amber  { background: rgba(245,158,11,0.1);  color: var(--amber);   border: 1px solid rgba(245,158,11,0.2); }
+.chip-rose   { background: rgba(244,63,94,0.1);   color: var(--rose);    border: 1px solid rgba(244,63,94,0.2);  }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.fade-up { animation: fadeUp 0.5s ease both; }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
